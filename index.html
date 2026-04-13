@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slepazen</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Add any arbitrary extra tailwind classes that might be used dynamically -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {}
+      }
+    }
+  </script>
+  <!-- Load Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="selection:bg-indigo-500/30">
+  <div class="relative min-h-screen flex flex-col items-center py-8 sm:py-12 px-3 sm:px-8">
+    <div class="ambient-bg"></div>
+
+    <div class="w-full max-w-xl relative z-10 flex flex-col gap-8 sm:gap-10 opacity-0" style="animation: fadeIn 1.5s ease-out forwards">
+      
+      <!-- Header -->
+      <header class="text-center space-y-3 sm:space-y-4 px-2">
+        <h1 class="text-3xl sm:text-4xl title-slepazen px-4 py-2">Slepazen</h1>
+        <div class="space-y-1">
+          <p class="text-xs sm:text-sm text-slate-300 tracking-wider">不規則な日常のための、睡眠行動最適化プロトコル。</p>
+          <p class="text-[10px] sm:text-xs text-slate-500 tracking-wide font-light">今日の現実的な条件から、最適なミッションを選択してください。</p>
+        </div>
+      </header>
+
+      <!-- Control Panel -->
+      <div class="flex flex-col items-center gap-6 sm:gap-8 w-full">
+        <div class="toggle-container">
+          <div id="toggle-slider" class="toggle-slider"></div>
+          <div id="mode-wake" class="toggle-btn active">現在の就寝から</div>
+          <div id="mode-sleep" class="toggle-btn">明日の起床から</div>
+        </div>
+
+        <div class="glass-card w-full p-6 sm:p-8 flex flex-col items-center gap-3 sm:gap-4">
+          <span id="mode-label" class="text-xs sm:text-sm text-indigo-200/60 tracking-widest uppercase font-en flex items-center gap-2 fade-switch-enter">
+            <!-- Icon will be injected -->
+          </span>
+          
+          <input id="base-time" type="time" class="time-input text-5xl sm:text-6xl" required />
+          
+          <div class="h-px w-16 sm:w-24 bg-gradient-to-r from-transparent via-indigo-400/30 to-transparent my-1 sm:my-0"></div>
+          
+          <span id="mode-desc" class="text-[10px] sm:text-xs text-slate-500 font-light tracking-wide mt-1 sm:mt-2 text-center fade-switch-enter">
+          </span>
+        </div>
+      </div>
+
+      <!-- Results List -->
+      <div id="results-container" class="flex flex-col gap-3 sm:gap-4 mt-2 sm:mt-4 w-full relative">
+        <div class="text-[10px] sm:text-xs text-indigo-300/50 font-en tracking-widest pl-1 sm:pl-2 mb-1 sm:mb-2 flex justify-between items-end fade-switch-enter">
+          <span id="results-title">AVAILABLE MISSIONS</span>
+          <span class="flex items-center gap-1 text-[9px] sm:text-[10px]">
+            <i data-lucide="info" class="w-2.5 h-2.5"></i> <span>BASE: 15m + 90m/C</span>
+          </span>
+        </div>
+        
+        <div id="mission-list" class="flex flex-col gap-3 sm:gap-4"></div>
+      </div>
+
+    </div>
+
+    <!-- Modal -->
+    <div id="mission-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 animate-fade-in">
+      <div id="modal-backdrop" class="absolute inset-0 modal-backdrop"></div>
+      <div class="glass-card relative z-10 w-full max-w-md p-6 sm:p-8 flex flex-col gap-6" style="animation: modalSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards">
+        <button id="modal-close" class="absolute top-4 right-4 p-2 text-slate-400 hover:text-white rounded-full hover:bg-white/10 transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+
+        <div class="flex items-center gap-4 border-b border-white/10 pb-4">
+          <div id="modal-icon-container" class="p-3 rounded-full">
+            <i id="modal-icon" data-lucide="hexagon" class="w-7 h-7"></i>
+          </div>
+          <div>
+            <div id="modal-mission-num" class="text-xs text-indigo-300/70 font-en tracking-widest mb-1"></div>
+            <div class="flex items-center gap-2">
+              <h2 id="modal-title" class="text-xl sm:text-2xl tracking-widest text-white"></h2>
+              <span id="modal-tag" class="px-2 py-0.5 rounded-full border border-slate-700 bg-slate-800/50 text-[10px] text-slate-300 font-serif"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="flex justify-between items-center bg-black/20 p-4 rounded-lg border border-white/5 font-en">
+            <span class="text-sm text-slate-400">Total Sync Time</span>
+            <span id="modal-total-hours" class="text-lg text-indigo-100"></span>
+          </div>
+
+          <div class="pt-2">
+            <h3 class="text-xs text-indigo-300/50 font-en tracking-widest mb-3 uppercase flex justify-between items-center">
+              <span>Scenario Detail</span>
+              <span id="modal-difficulty"></span>
+            </h3>
+            <p id="modal-detail" class="text-sm sm:text-base leading-relaxed text-slate-300 font-light tracking-wide"></p>
+          </div>
+        </div>
+        
+        <div id="modal-optimal-msg" class="hidden mt-2 text-center text-[10px] sm:text-xs text-indigo-300/80 tracking-widest uppercase border border-indigo-500/30 rounded-lg p-2 bg-indigo-500/5">
+          ★ 意識と肉体の同期率が最も高まるプロトコルです
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Scripts required for static execution -->
+  <script src="js/constants.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
