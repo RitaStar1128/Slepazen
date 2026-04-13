@@ -9,7 +9,7 @@ const CYCLES = [
     difficulty: "HARD", 
     iconName: "power",
     iconClass: "icon-power",
-    detail: "極度の時間不足における緊急プロトコル。翌日へのダメージを最低限に抑える最終手段。"
+    detail: "極度の時間不足における緊急プラン。翌日へのダメージを最低限に抑える最終手段。"
   },
   { 
     n: 4, 
@@ -18,7 +18,7 @@ const CYCLES = [
     difficulty: "NORMAL", 
     iconName: "cloud",
     iconClass: "icon-cloud",
-    detail: "限られた時間で大半のノイズをクリアする、日常的な維持プロトコル。"
+    detail: "限られた時間で大半のノイズをクリアする、日常的な維持プラン。"
   },
   { 
     n: 5, 
@@ -28,7 +28,7 @@ const CYCLES = [
     iconName: "hexagon",
     iconClass: "icon-hexagon",
     optimal: true,
-    detail: "システムが強く推奨する、肉体と意識の完全な同期プロトコル。"
+    detail: "システムが強く推奨する、肉体と意識の完全な同期状態。"
   },
   { 
     n: 6, 
@@ -37,7 +37,7 @@ const CYCLES = [
     difficulty: "EASY", 
     iconName: "orbit",
     iconClass: "icon-orbit",
-    detail: "深い回復を必要とする際の、蓄積疲労を初期化するプロトコル。"
+    detail: "深い回復を必要とする際の、蓄積疲労を初期化するプラン。"
   },
   { 
     n: 7, 
@@ -46,7 +46,7 @@ const CYCLES = [
     difficulty: "EXTREME", 
     iconName: "database",
     iconClass: "icon-database",
-    detail: "深刻なエラーからのリカバリーを想定した、超長時間の特例プロトコル。"
+    detail: "著しい疲労からの回復を想定した、超長時間の特例プラン。"
   }
 ];
 

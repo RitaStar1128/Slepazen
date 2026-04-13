@@ -91,15 +91,15 @@ function updateUI(recreateList = false) {
     btnWake.classList.add('active');
     btnSleep.classList.remove('active');
     modeLabel.innerHTML = `<i data-lucide="moon" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-sky-200/60"></i> <span class="text-sky-200/60">Current Bedtime</span>`;
-    modeDesc.innerText = "この時間から寝た場合の、最適な起床ミッションを算出します";
-    resultsTitle.innerText = "AVAILABLE WAKE MISSIONS";
+    modeDesc.innerText = "この時間から寝た場合の、最適な起床時間のプランを算出します";
+    resultsTitle.innerText = "AVAILABLE WAKE PLANS";
   } else {
     slider.style.transform = 'translateX(100%)';
     btnSleep.classList.add('active');
     btnWake.classList.remove('active');
     modeLabel.innerHTML = `<i data-lucide="sun" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-sky-200/60"></i> <span class="text-sky-200/60">Target Wake-up</span>`;
-    modeDesc.innerText = "この時間に起きるための、現実的な就寝ミッションを算出します";
-    resultsTitle.innerText = "AVAILABLE SLEEP MISSIONS";
+    modeDesc.innerText = "この時間に起きるための、現実的な就寝時間のプランを算出します";
+    resultsTitle.innerText = "AVAILABLE SLEEP PLANS";
   }
 
   // Calculate and render results
@@ -178,7 +178,7 @@ function openModal(n) {
   container.className = `p-3 rounded-full ${iconColors}`;
   container.innerHTML = `<i data-lucide="${cycle.iconName}" class="w-7 h-7 ${cycle.iconClass}" stroke-width="${sw}"></i>`;
   
-  document.getElementById('modal-mission-num').innerText = `MISSION: CYCLE.0${cycle.n}`;
+  document.getElementById('modal-mission-num').innerText = `PLAN: CYCLE.0${cycle.n}`;
   document.getElementById('modal-title').innerText = cycle.label;
   document.getElementById('modal-tag').innerText = cycle.tag;
   document.getElementById('modal-total-hours').innerText = `${cycle.totalHours} hours`;
@@ -191,9 +191,11 @@ function openModal(n) {
   
   const optMsg = document.getElementById('modal-optimal-msg');
   if (isOptimal) {
-    optMsg.classList.remove('hidden');
+    optMsg.style.opacity = '1';
+    optMsg.style.visibility = 'visible';
   } else {
-    optMsg.classList.add('hidden');
+    optMsg.style.opacity = '0';
+    optMsg.style.visibility = 'hidden';
   }
   
   modal.classList.remove('hidden');

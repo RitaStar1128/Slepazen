@@ -30,8 +30,8 @@
       <header class="text-center space-y-3 sm:space-y-4 px-2">
         <h1 class="text-3xl sm:text-4xl title-slepazen px-4 py-2">Slepazen</h1>
         <div class="space-y-1">
-          <p class="text-xs sm:text-sm text-slate-300 tracking-wider">不規則な日常のための、睡眠行動最適化プロトコル。</p>
-          <p class="text-[10px] sm:text-xs text-slate-500 tracking-wide font-light">今日の現実的な条件から、最適なミッションを選択してください。</p>
+          <p class="text-xs sm:text-sm text-slate-300 tracking-wider">不規則な日常のための、睡眠最適化プラン。</p>
+          <p class="text-[10px] sm:text-xs text-slate-500 tracking-wide font-light">今日の現実的な条件から、最適な睡眠プランを選択してください。</p>
         </div>
       </header>
 
@@ -60,7 +60,7 @@
       <!-- Results List -->
       <div id="results-container" class="flex flex-col gap-3 sm:gap-4 mt-2 sm:mt-4 w-full relative">
         <div class="text-[10px] sm:text-xs text-indigo-300/50 font-en tracking-widest pl-1 sm:pl-2 mb-1 sm:mb-2 flex justify-between items-end fade-switch-enter">
-          <span id="results-title">AVAILABLE MISSIONS</span>
+          <span id="results-title">AVAILABLE PLANS</span>
           <span class="flex items-center gap-1 text-[9px] sm:text-[10px]">
             <i data-lucide="info" class="w-2.5 h-2.5"></i> <span>BASE: 15m + 90m/C</span>
           </span>
@@ -100,15 +100,17 @@
 
           <div class="pt-2">
             <h3 class="text-xs text-indigo-300/50 font-en tracking-widest mb-3 uppercase flex justify-between items-center">
-              <span>Scenario Detail</span>
+              <span>Plan Detail</span>
               <span id="modal-difficulty"></span>
             </h3>
-            <p id="modal-detail" class="text-sm sm:text-base leading-relaxed text-slate-300 font-light tracking-wide"></p>
+            <div class="h-16 sm:h-20 flex items-start">
+              <p id="modal-detail" class="text-sm sm:text-base leading-relaxed text-slate-300 font-light tracking-wide"></p>
+            </div>
           </div>
         </div>
         
-        <div id="modal-optimal-msg" class="hidden mt-2 text-center text-[10px] sm:text-xs text-indigo-300/80 tracking-widest uppercase border border-indigo-500/30 rounded-lg p-2 bg-indigo-500/5">
-          ★ 意識と肉体の同期率が最も高まるプロトコルです
+        <div id="modal-optimal-msg" class="mt-2 text-center text-[10px] sm:text-xs text-indigo-300/80 tracking-widest uppercase border border-indigo-500/30 rounded-lg p-2 bg-indigo-500/5 transition-opacity duration-300">
+          ★ 意識と肉体の同期率が最も高まる状態です
         </div>
       </div>
     </div>
